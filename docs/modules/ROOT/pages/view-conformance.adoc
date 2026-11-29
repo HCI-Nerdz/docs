@@ -1,10 +1,10 @@
 = View conformance
-:description: The human rules a view meets for its product context, and where the checker lives.
+:description: The human rules a view meets for its product context and page class, and where the checker lives.
 :page-audience: People designing views
 :page-usage-context: Reference page on the HCI Nerdz docs hub
 :page-orig-author: Grok 4.7 on behalf of Ryan Johnson
-:page-last-author: Grok 4.7 on behalf of Ryan Johnson
-:page-last-edited: 2026-11-10
+:page-last-author: Grok Bot on behalf of Ryan Johnson
+:page-last-edited: 2026-11-29
 
 A view is checked in a product context chosen when the product is built.
 The contexts are desktop, web, mobile web, phone, iPad web, and iPad app.
@@ -14,42 +14,128 @@ An iPad app is a separate context from a web page.
 The checker is link:https://github.com/dev-centr/view-check[dev-centr/view-check].
 It reads a snapshot of the view and the context name.
 The contexts it selects today are web, mobile web, and iPad web.
+Mobile web carries every web rule and adds the touch rules.
+iPad web carries every mobile web rule.
 
 [source,shell]
 ----
 view-check --profile mobile-web --snapshot layout.json
+view-check --profile web --snapshot-dir snapshots/desktop
 ----
 
 == Text stays off the edge
 
-On a phone web page, body text stays 16px from the edge.
+Text stays 16px from the edge on desktop web and phone web.
 On iPad web the gap is 20px.
 A rendered view that breaks the gap fails.
 A source file that would break it, before the view is drawn, is a warning.
 
-Touching the edge is allowed when that choice is written down for the view.
-The record names the rule, the node, and the reason.
+The rule holds for every page class.
+A marketing page may run a band to the edge.
+The words inside the band still keep the gap.
+
+Text a person cannot see is not checked.
+That covers screen-reader-only text, hidden text, and text inside a sideways scroller.
+The checker counts what it skipped in a note, so a skip is never silent.
+
+Touching the edge is allowed when that choice is written down.
+In the page, mark the element with `data-view-check-ignore` and give a `data-view-check-reason`.
+For one view, the exception file names the rule, the node, and the reason.
 A full-bleed title can say so.
-That record belongs to the view.
 
 A profile can also say the rule does not apply to a product context at all.
 That is a different fact.
 It is not a note on one view.
 
+== Page classes
+
+Content width may differ between kinds of page.
+A page names its kind with `data-view-check-page` on its container.
+
+[cols="1,1,3"]
+|===
+|Class |Also called |Container
+
+|`marketing` |`landing` |Free. Bands may run edge to edge and break the grid to be interesting.
+|`document` |`article` |A centred column inside the header edges.
+|`form` |`auth` |A centred column. Fields, buttons, and dividers share one width.
+|`workspace` |`app` |Free. Panes, boards, and tables may fill the view.
+|`directory` |`feed` |Fills the header width, or a centred column inside it.
+|===
+
+Pages of one class at one view width share a content width.
+Pages of different classes are not compared.
+A page with no class gets only the basic checks: edges, width, clipping, and target size.
+
 == Controls are large enough to hit
 
-A control meets a minimum target size.
-The product context chooses the number.
-Phone web and iPad web in the library use 44px.
-The checker reads an existing axe `target-size` result.
-It does not measure the control a second time, and it does not write a second WCAG.
+The size is the hit area of the control, not the size of its text.
+Padding makes a small label easy to hit.
+
+A control is at least 24 by 24px.
+A smaller control passes when a 24px circle on its centre clears every other control.
+A link inside a sentence is exempt.
+This is WCAG 2.2 success criterion 2.5.8, level AA.
+
+Apple's 44pt and Material's 48dp are comfort sizes for primary touch controls.
+Aim for them on main buttons and navigation.
+They are not the line where a view fails.
 
 == The view stays within its width
 
 A box wider than the view fails.
-The page should not grow a sideways scrollbar because a child is wider than the screen.
-Desktop web is checked for this.
-Phone web and iPad web are checked for it as well.
+A page wider than the view fails, even when the body hides the sideways scroll.
+A box that starts left of the view fails.
+
+A control that sits past the edge, when the page cannot scroll sideways, cannot be reached.
+A control cut off by a parent that clips cannot be reached either.
+Both fail.
+
+== The header fits
+
+Every header control sits inside the view.
+On a narrow screen the header wraps to a second row, or moves links into a menu.
+A link the header hides on a phone is reachable from a visible menu button.
+
+== Phone fields do not zoom the page
+
+On a phone, a text field, select, or text area uses 16px text or larger.
+Smaller text makes iOS zoom the page when the field takes focus.
+
+== Text is not cut off
+
+A placeholder fits its field.
+A label or tab that clips its own text is reported.
+Wrap or shorten the text instead.
+
+== A muted control says why
+
+A control that cannot be used yet still says why.
+Keep its muted look.
+Use `aria-disabled="true"` rather than `disabled`, so it can still take focus and a click.
+Hovering or focusing it shows a short tooltip.
+Clicking or tapping it shows the same reason beside the control for a few seconds and announces it.
+The reason is one short line, such as "Google sign-in isn't switched on yet. Use email for now."
+Do not add a paragraph of explanation to the form.
+
+A native `title` needs a pointer that hovers.
+On a touch screen it does not count as the reason.
+
+== Headings, names, and media
+
+A page has an `<h1>`.
+It may be visible only to screen readers.
+
+A link or button has an accessible name after hidden parts are removed.
+A logo link whose word hides on a phone keeps an `aria-label`.
+
+An image that fails to load is reported, whether it is an `<img>` or a failed image request.
+Do not request a picture the page knows does not exist.
+
+== Cards in a row match
+
+Cards in one row of a grid share a height within 4px.
+They share a text alignment.
 
 == A canvas inside a page
 
