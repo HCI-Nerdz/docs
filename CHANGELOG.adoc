@@ -1,5 +1,12 @@
 = Changelog
 
+== 2026-11-29
+
+=== UX defaults for auth tabs and phone headers
+
+* xref:docs/modules/ROOT/pages/ux-defaults.adoc[UX defaults]: advisory product defaults for a tabbed Sign in / Join (or Log in / Sign up) switcher and a single-row phone header with role-based slots. These are not view-check rules.
+* Detail: link:changelog-details/2026-11-29%20-%20ux-defaults.adoc[UX defaults].
+
 == 2026-11-15
 
 === README contents list

@@ -141,3 +141,10 @@ They share a text alignment.
 
 An embedded canvas is a second view.
 Check it on its own, then place it in the page.
+
+== Related defaults (not checked)
+
+The defaults for a tabbed Sign in / Join form and a single-row phone header with a menu live on xref:ux-defaults.adoc[UX defaults].
+They are advisory product defaults.
+This page and the checker do not require them.
+A second-row phone header still passes when every control stays in view.

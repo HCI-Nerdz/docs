@@ -1,0 +1,7 @@
+= 2026-11-29
+
+== UX defaults for auth tabs and phone headers
+
+Advisory product defaults for a tabbed Sign in / Join (or Log in / Sign up) switcher and a single-row phone header with role-based slots.
+These are not view-check rules.
+A product may set them aside when it has a reason.
