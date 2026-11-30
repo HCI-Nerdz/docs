@@ -1,5 +1,5 @@
 = UX defaults
-:description: Advisory product defaults for tabbed auth switchers and single-row phone headers. These are not automated view-check rules.
+:description: Advisory product defaults for tabbed auth switchers, single-row phone headers, and footer nav links without resting underlines. These are not automated view-check rules.
 :page-audience: People designing views
 :page-usage-context: Reference page on the HCI Nerdz docs hub
 :page-orig-author: Grok Bot on behalf of Ryan Johnson
@@ -72,3 +72,20 @@ The same page classes as xref:view-conformance.adoc[View conformance] decide whi
 |`workspace` / `app`
 |The current section or primary action, and account or notifications. A bottom tab bar may hold the three to five core destinations instead.
 |===
+
+== Footer nav links skip the resting underline
+
+A resting underline on a column of footer links looks dated.
+Most footer designs leave the underline off at rest and let grouping, typography, and hover or focus make the links obvious.
+
+The default is `text-decoration: none` on footer navigation links.
+Make the links themselves prominent: about 16px, at normal body contrast.
+Show an underline, a color shift, or both on `:hover` and `:focus-visible`.
+Keep the links in clearly grouped footer columns so they read as clickable by context.
+
+Make the category headers smaller than the links, in sentence case, with no all-caps or small-caps.
+Set them at a lower, muted contrast so the links stay the louder element.
+This is the preferred Cloudflare-style hierarchy: headers recede, links come forward.
+
+Leave inline prose links underlined.
+Those are in running text, not a nav column, and the underline is how readers tell them apart from the words around them.

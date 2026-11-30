@@ -1,0 +1,9 @@
+= 2026-11-29
+
+== Footer nav links skip the resting underline
+
+Advisory product default that footer navigation links are prominent (about 16px, at normal body contrast) with no resting underline, then an underline and/or a color shift on hover and focus-visible.
+Keep the links in clearly grouped footer columns so they read as clickable by context, and leave inline prose links underlined.
+Category headers are smaller than the links, in sentence case, with no all-caps or small-caps, and at a lower, muted contrast (the preferred Cloudflare-style hierarchy).
+These are not view-check rules.
+A product may set them aside when it has a reason.

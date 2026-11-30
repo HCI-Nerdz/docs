@@ -2,6 +2,11 @@
 
 == 2026-11-29
 
+=== Footer nav links skip the resting underline
+
+* xref:docs/modules/ROOT/pages/ux-defaults.adoc[UX defaults]: advisory default that footer navigation links are prominent (about 16px, normal body contrast) with no resting underline, then an underline and/or color shift on hover and focus-visible; category headers are smaller, sentence-case, and muted (Cloudflare-style hierarchy); inline prose links stay underlined. These are not view-check rules.
+* Detail: link:changelog-details/2026-11-29%20-%20footer-nav-links.adoc[Footer nav links].
+
 === UX defaults for auth tabs and phone headers
 
 * xref:docs/modules/ROOT/pages/ux-defaults.adoc[UX defaults]: advisory product defaults for a tabbed Sign in / Join (or Log in / Sign up) switcher and a single-row phone header with role-based slots. These are not view-check rules.
