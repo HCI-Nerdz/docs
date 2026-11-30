@@ -1,5 +1,5 @@
 = View conformance
-:description: The human rules a view meets for its product context and page class, and where the checker lives.
+:description: The human rules a view meets for its product context and page class, organized in a four-tier compliance taxonomy across view-check and contrast-check.
 :page-audience: People designing views
 :page-usage-context: Reference page on the HCI Nerdz docs hub
 :page-orig-author: Grok 4.7 on behalf of Ryan Johnson
@@ -11,9 +11,9 @@ The contexts are desktop, web, mobile web, phone, iPad web, and iPad app.
 iPad web is a web page on a larger touch surface.
 An iPad app is a separate context from a web page.
 
-The checker is link:https://github.com/dev-centr/view-check[dev-centr/view-check].
-It reads a snapshot of the view and the context name.
-The contexts it selects today are web, mobile web, and iPad web.
+The compliance suite combines link:https://github.com/dev-centr/view-check[dev-centr/view-check] (layout, controls, and structure) with link:https://github.com/antora-supplemental/contrast-check[@antora-supplemental/contrast-check] (color contrast, focus indicators, and token pairs) under one layered rule model.
+It reads a snapshot of the view in light and dark modes and the context name.
+The contexts `view-check` selects today are web, mobile web, and iPad web.
 Mobile web carries every web rule and adds the touch rules.
 iPad web carries every mobile web rule.
 
@@ -23,11 +23,67 @@ view-check --profile mobile-web --snapshot layout.json
 view-check --profile web --snapshot-dir snapshots/desktop
 ----
 
-== Text stays off the edge
+Every designed page is checked in light and dark modes and refined until the suite passes.
+
+== Four rule tiers
+
+Rules sit in four hardness tiers.
+Every tier is waivable through a suppressions or exceptions file with a written reason, so intentional novelty or non-standard themes (such as a Skittles theme) stay inside the checker instead of skipping it.
+
+[cols="1,1,2,3"]
+|===
+|Tier |Severity |CI behavior |What belongs here
+
+|*Broken*
+|`error`
+|Fails CI by default
+|Objective defects and hard WCAG AA failures: horizontal overflow, clipped controls, broken media, missing accessible names, WCAG AA contrast failures, sub-24px tap targets without spacing, header breakpoint dead zones, and phone inputs under 16px.
+
+|*Standard*
+|`required`
+|Fails CI unless explicitly suppressed
+|Org-wide baselines: light and dark mode support, header theme toggle present, text edge inset, page container alignment, and card grid consistency.
+
+|*Quality*
+|`warn`
+|Reported by default; fails CI under `--strict`
+|Near-AA and APCA contrast margins, 44pt/48dp comfort touch targets, text truncation, and token-pair drift.
+
+|*Advisory*
+|`info` / `hint`
+|Opt-in or report-only
+|Product patterns on xref:ux-defaults.adoc[UX defaults]: single-row phone header with a hamburger menu, tabbed Sign in / Join auth switcher, and Cloudflare-style footer nav hierarchy.
+|===
+
+== Intentional exceptions and suppressions
+
+A rule may be waived when that choice is written down with a reason.
+Never skip the checker silently, even for a novelty or intentionally non-standard theme.
+
+* In page markup, mark an element with `data-view-check-ignore` and give a `data-view-check-reason`.
+* For a view or site, list the rule, target, and reason in the per-view exception file (`--exceptions`) or in the contrast-check `suppress` list (`contrast-check.config.json` or a linked `--suppress` file).
+
+A profile can also say a rule does not apply to a product context at all.
+That is a different fact.
+It is not a waiver on one view.
+
+== Light and dark themes (Standard)
+
+Every web or UI design ships both a light mode and a dark mode.
+This is a *Standard* (`required`) baseline.
+
+* Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
+* Provide a theme toggle in the header: prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
+* Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
+
+Snapshots run in both light and dark modes.
+The full design detail lives on xref:ux-defaults.adoc#light-and-dark-themes[UX defaults].
+
+== Text stays off the edge (Standard)
 
 Text stays 16px from the edge on desktop web and phone web.
 On iPad web the gap is 20px.
-A rendered view that breaks the gap fails.
+A rendered view that breaks the gap fails at the *Standard* (`required`) tier unless suppressed.
 A source file that would break it, before the view is drawn, is a warning.
 
 The rule holds for every page class.
@@ -38,16 +94,9 @@ Text a person cannot see is not checked.
 That covers screen-reader-only text, hidden text, and text inside a sideways scroller.
 The checker counts what it skipped in a note, so a skip is never silent.
 
-Touching the edge is allowed when that choice is written down.
-In the page, mark the element with `data-view-check-ignore` and give a `data-view-check-reason`.
-For one view, the exception file names the rule, the node, and the reason.
-A full-bleed title can say so.
+A full-bleed title that touches the edge on purpose uses `data-view-check-ignore` plus `data-view-check-reason`, or an entry in the exception file.
 
-A profile can also say the rule does not apply to a product context at all.
-That is a different fact.
-It is not a note on one view.
-
-== Page classes
+== Page classes (Standard)
 
 Content width may differ between kinds of page.
 A page names its kind with `data-view-check-page` on its container.
@@ -63,27 +112,27 @@ A page names its kind with `data-view-check-page` on its container.
 |`directory` |`feed` |Fills the header width, or a centred column inside it.
 |===
 
-Pages of one class at one view width share a content width.
+Pages of one class at one view width share a content width (*Standard* / `required`).
 Pages of different classes are not compared.
 A page with no class gets only the basic checks: edges, width, clipping, and target size.
 
-== Controls are large enough to hit
+== Controls are large enough to hit (Broken / Quality)
 
 The size is the hit area of the control, not the size of its text.
 Padding makes a small label easy to hit.
 
-A control is at least 24 by 24px.
+A control is at least 24 by 24px (*Broken* / `error`).
 A smaller control passes when a 24px circle on its centre clears every other control.
 A link inside a sentence is exempt.
 This is WCAG 2.2 success criterion 2.5.8, level AA.
 
-Apple's 44pt and Material's 48dp are comfort sizes for primary touch controls.
+Apple's 44pt and Material's 48dp are comfort sizes for primary touch controls (*Quality* / `warn`).
 Aim for them on main buttons and navigation.
-They are not the line where a view fails.
+They are reported as quality findings, not the line where a view fails by default.
 
-== The view stays within its width
+== The view stays within its width (Broken)
 
-A box wider than the view fails.
+A box wider than the view fails (*Broken* / `error`).
 A page wider than the view fails, even when the body hides the sideways scroll.
 A box that starts left of the view fails.
 
@@ -91,20 +140,21 @@ A control that sits past the edge, when the page cannot scroll sideways, cannot 
 A control cut off by a parent that clips cannot be reached either.
 Both fail.
 
-== The header fits
+== The header fits (Broken)
 
-Every header control sits inside the view.
+Every header control sits inside the view (*Broken* / `error`).
 On a narrow screen the header wraps to a second row, or moves links into a menu.
 A link the header hides on a phone is reachable from a visible menu button.
+A breakpoint where links disappear without a visible menu trigger is a dead zone and fails.
 
-== Phone fields do not zoom the page
+== Phone fields do not zoom the page (Broken)
 
-On a phone, a text field, select, or text area uses 16px text or larger.
+On a phone, a text field, select, or text area uses 16px text or larger (*Broken* / `error`).
 Smaller text makes iOS zoom the page when the field takes focus.
 
-== Text is not cut off
+== Text is not cut off (Quality)
 
-A placeholder fits its field.
+A placeholder fits its field (*Quality* / `warn`).
 A label or tab that clips its own text is reported.
 Wrap or shorten the text instead.
 
@@ -121,20 +171,20 @@ Do not add a paragraph of explanation to the form.
 A native `title` needs a pointer that hovers.
 On a touch screen it does not count as the reason.
 
-== Headings, names, and media
+== Headings, names, and media (Broken)
 
 A page has an `<h1>`.
 It may be visible only to screen readers.
 
-A link or button has an accessible name after hidden parts are removed.
+A link or button has an accessible name after hidden parts are removed (*Broken* / `error`).
 A logo link whose word hides on a phone keeps an `aria-label`.
 
-An image that fails to load is reported, whether it is an `<img>` or a failed image request.
+An image that fails to load is reported (*Broken* / `error`), whether it is an `<img>` or a failed image request.
 Do not request a picture the page knows does not exist.
 
-== Cards in a row match
+== Cards in a row match (Standard)
 
-Cards in one row of a grid share a height within 4px.
+Cards in one row of a grid share a height within 4px (*Standard* / `required`).
 They share a text alignment.
 
 == A canvas inside a page
@@ -142,9 +192,9 @@ They share a text alignment.
 An embedded canvas is a second view.
 Check it on its own, then place it in the page.
 
-== Related defaults (not checked)
+== Related defaults (Advisory)
 
-The defaults for a tabbed Sign in / Join form and a single-row phone header with a menu live on xref:ux-defaults.adoc[UX defaults].
-They are advisory product defaults.
-This page and the checker do not require them.
-A second-row phone header still passes when every control stays in view.
+The defaults for a tabbed Sign in / Join form, a single-row phone header with a menu, and Cloudflare-style footer nav hierarchy live on xref:ux-defaults.adoc[UX defaults].
+They sit in the *Advisory* (`info`/`hint`) tier: opt-in or report-only, never failing CI by default.
+A product may set them aside when it has a reason.
+A second-row phone header still passes the *Broken* header checks when every control stays in view.

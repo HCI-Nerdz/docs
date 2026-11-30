@@ -1,17 +1,30 @@
 = UX defaults
-:description: Advisory product defaults for tabbed auth switchers and single-row phone headers. These are not automated view-check rules.
+:description: Required light/dark theme baseline (Standard tier) and advisory product defaults (Advisory tier) for tabbed auth switchers, single-row phone headers, and footer nav hierarchy.
 :page-audience: People designing views
 :page-usage-context: Reference page on the HCI Nerdz docs hub
 :page-orig-author: Grok Bot on behalf of Ryan Johnson
 :page-last-author: Grok Bot on behalf of Ryan Johnson
 :page-last-edited: 2026-11-29
 
-These are default patterns, not hard rules.
-A product may set them aside when it has a reason.
-The checker in link:https://github.com/dev-centr/view-check[dev-centr/view-check] does not enforce them.
-The automated layout rules live on xref:view-conformance.adoc[View conformance].
+This page covers two tiers of the compliance taxonomy defined on xref:view-conformance.adoc[View conformance]:
 
-== Auth pages use a tabbed switcher
+* *Light and dark themes* sit in the *Standard* (`required`) tier. They fail CI unless explicitly suppressed in a suppressions or exceptions file with a reason.
+* *Auth switchers, single-row phone headers, and footer nav hierarchy* sit in the *Advisory* (`info`/`hint`) tier. They are opt-in or report-only product defaults, not hard layout failures. A product may set them aside when it has a reason.
+
+[#light-and-dark-themes]
+== Light and dark themes (Standard)
+
+Every web or UI design includes both a light mode and a dark mode.
+
+* Detect the system theme with `prefers-color-scheme` and update the UI live when the OS theme changes.
+* Provide a UI control to switch themes. Prefer an iconified light/dark state-change button in the top-right of the header, not a dropdown, when a button will do.
+* Do not add an explicit "System" setting. When the OS theme changes, clear any manual override so the UI follows the new system theme.
+
+Run the compliance suite in both light and dark modes and refine until it passes.
+If a design intentionally breaks standard contrast or style rules (for example a novelty theme), keep running the checker and record the waivers in a suppressions or exceptions file with a reason.
+See xref:view-conformance.adoc[View conformance] for the full four-tier model and suppression syntax.
+
+== Auth pages use a tabbed switcher (Advisory)
 
 Do not bury account creation in a subtle footer link such as "Join now".
 That looks clean at first, then fails in use: people cannot find how to create an account.
@@ -36,7 +49,7 @@ The first tab label is a close call.
 If the second tab is `Join`, either first-tab label is fine.
 `Log in` simply wins a little width.
 
-== Phone headers stay on one row
+== Phone headers stay on one row (Advisory)
 
 A two-row phone header can work on a left-aligned bar when you refuse to shrink the type.
 A hamburger menu has generally outmoded that pattern.
@@ -48,9 +61,9 @@ Everything else goes in the drawer.
 
 Never clip a control off the screen.
 Never hide a desktop link without a visible menu trigger.
-Those two remain hard checks on xref:view-conformance.adoc[View conformance].
+Those two remain *Broken* (`error`) checks on xref:view-conformance.adoc[View conformance].
 A second-row phone header still passes those checks when every control stays in view.
-This default prefers the menu instead.
+This *Advisory* default prefers the menu instead.
 
 === What earns a visible slot
 
@@ -72,3 +85,20 @@ The same page classes as xref:view-conformance.adoc[View conformance] decide whi
 |`workspace` / `app`
 |The current section or primary action, and account or notifications. A bottom tab bar may hold the three to five core destinations instead.
 |===
+
+== Footer nav links skip the resting underline (Advisory)
+
+A resting underline on a column of footer links looks dated.
+Most footer designs leave the underline off at rest and let grouping, typography, and hover or focus make the links obvious.
+
+Default to `text-decoration: none` on footer navigation links.
+Make the links prominent: about 16px, at normal body contrast.
+Show an underline, a color shift, or both on `:hover` and `:focus-visible`.
+Keep the links in clearly grouped footer columns so they read as clickable by context.
+
+Make the category headers smaller than the links, in sentence case, with no all-caps or small-caps.
+Set them at a lower, muted contrast so the links stay the louder element.
+This is the preferred Cloudflare-style hierarchy: headers recede, links come forward.
+
+Leave inline prose links underlined.
+Those are in running text, not a nav column, and the underline is how readers tell them apart from the words around them.

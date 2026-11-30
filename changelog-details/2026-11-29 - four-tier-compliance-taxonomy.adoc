@@ -1,0 +1,13 @@
+= 2026-11-29
+
+== Four-tier compliance taxonomy across view-conformance and ux-defaults
+
+Aligned `view-conformance.adoc` and `ux-defaults.adoc` with the combined `dev-centr/view-check` + `@antora-supplemental/contrast-check` layered compliance suite and its four rule tiers:
+
+* *Broken* (`error`, fail CI by default): objective defects and hard WCAG AA failures (overflow, clipped controls, broken media, missing accessible names, WCAG AA contrast failures, sub-24px tap targets without spacing, header breakpoint dead zones, phone inputs < 16px).
+* *Standard* (`required`, fail CI unless explicitly suppressed): org-wide baselines (light + dark mode support, header theme toggle, text edge inset, page container alignment, card grid consistency).
+* *Quality* (`warn`, report unless `--strict`): near-AA/APCA contrast margins, 44pt/48dp comfort targets, text truncation, token-pair drift.
+* *Advisory* (`info`/`hint`, opt-in or report-only): `ux-defaults` product patterns (single-row phone header with hamburger menu, tabbed Sign in / Join auth switcher, Cloudflare-style footer nav hierarchy).
+
+All four tiers are waivable via suppressions/exceptions files with a written reason so intentional novelty themes stay inside the checker.
+Also synced the required light/dark theme + header toggle baseline and the Cloudflare-style footer nav section with `dev-centr/agent-rules` commit `fa4a1b5`.

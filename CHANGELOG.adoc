@@ -2,6 +2,12 @@
 
 == 2026-11-29
 
+=== Four-tier compliance taxonomy in view conformance and UX defaults
+
+* xref:docs/modules/ROOT/pages/view-conformance.adoc[View conformance] and xref:docs/modules/ROOT/pages/ux-defaults.adoc[UX defaults]: aligned with the combined `dev-centr/view-check` + `@antora-supplemental/contrast-check` layered suite and its four rule tiers (*Broken* `error`, *Standard* `required`, *Quality* `warn`, *Advisory* `info`/`hint`), all waivable via suppressions/exceptions files with a written reason.
+* Added the *Standard* light/dark theme + header toggle baseline and the *Advisory* Cloudflare-style footer nav section, matching `dev-centr/agent-rules` commit `fa4a1b5`.
+* Detail: link:changelog-details/2026-11-29%20-%20four-tier-compliance-taxonomy.adoc[Four-tier compliance taxonomy].
+
 === UX defaults for auth tabs and phone headers
 
 * xref:docs/modules/ROOT/pages/ux-defaults.adoc[UX defaults]: advisory product defaults for a tabbed Sign in / Join (or Log in / Sign up) switcher and a single-row phone header with role-based slots. These are not view-check rules.
