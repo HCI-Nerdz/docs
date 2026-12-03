@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-03
+
+=== Decisions in 4D
+
+* The Decision Flow topic links the essay Decisions in 4D beside Navigating by content.
+
 == 2026-12-02
 
 === Decision Flow

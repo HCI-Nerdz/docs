@@ -118,6 +118,7 @@ See the package roadmap in link:https://github.com/antora-supplemental/asciidoc-
 
 == Prototype
 
+* Blog essay: link:https://hci-nerdz.github.io/blog/decisions-in-4d/[Decisions in 4D]
 * Blog essay: link:https://hci-nerdz.github.io/blog/navigating-by-content/[Navigating by content]
 * Site demo: link:https://hci-nerdz.github.io/demos/instruction-flow/[Decision Flow]
 * Extension: link:https://github.com/antora-supplemental/asciidoc-interactive[antora-supplemental/asciidoc-interactive]
