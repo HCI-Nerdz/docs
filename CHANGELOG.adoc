@@ -2,10 +2,10 @@
 
 == 2026-12-02
 
-=== Kept decisions
+=== Decision Flow
 
-* The topic formerly titled Instruction flows is titled Kept decisions. The AsciiDoc block name remains `instructionflow`, and the demo URL remains `/demos/instruction-flow/`.
-* Detail: link:changelog-details/2026-12-02%20-%20kept-decisions.adoc[Kept decisions].
+* The topic formerly titled Instruction flows is titled Decision Flow. The AsciiDoc block name remains `instructionflow`, and the demo URL remains `/demos/instruction-flow/`.
+* Detail: link:changelog-details/2026-12-02%20-%20kept-decisions.adoc[Decision Flow].
 
 == 2026-11-29
 
