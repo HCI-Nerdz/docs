@@ -49,10 +49,10 @@ Prefer the curated topic pages for teaching; open the literature files when you 
  (2026-08-10)
 | xref:context-edge.adoc[Context Edge]
 
-| Instruction flows
+| Kept decisions
 | link:https://github.com/HCI-Nerdz/docs/blob/main/literature/instruction-flows/interactive-document-extension-idea.md[Prompt + Grok review — Interactive Document Extension]
  (copied 2026-08-18 from `antora-supplemental/asciidoc-interactive`; not a Downloads export)
-| xref:instruction-flows.adoc[Instruction flows]
+| xref:instruction-flows.adoc[Kept decisions]
 
 | An alternative to URLs
 | link:https://github.com/HCI-Nerdz/docs/blob/main/literature/an-alternative-to-urls/gemini-dependency-management-and-network-architecture.md[Gemini export — Dependency Management and Network Architecture]
@@ -100,7 +100,7 @@ Repo index: link:https://github.com/HCI-Nerdz/docs/blob/main/literature/README.a
 * xref:location-overloading.adoc[Location overloading] (published reference list)
 * xref:black-box-service-map.adoc[Black-box service map] (concept note with verified references)
 * xref:context-edge.adoc[Context Edge]
-* xref:instruction-flows.adoc[Instruction flows]
+* xref:instruction-flows.adoc[Kept decisions]
 * xref:an-alternative-to-urls.adoc[An alternative to URLs]
 * xref:host-held-history.adoc[Host-held history]
 * xref:on-disk-game-conversion.adoc[On-disk game conversion]

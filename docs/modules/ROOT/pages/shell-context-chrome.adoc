@@ -222,7 +222,7 @@ Same pattern: **dependent context visible beside the work** — not buried in a 
 
 * link:https://opensh.org/docs/shell-architecture/persistent-shell-context.html[Persistent shell context @ OpenShellOrg]
 * xref:context-bound-settings.adoc[Context-bound settings]
-* xref:instruction-flows.adoc[Instruction flows] — inline decision controls
+* xref:instruction-flows.adoc[Kept decisions] — inline decision controls
 * xref:division-of-labor.adoc[Division of labor]
 * link:https://opensh.org/docs/shell-architecture/prohelp-gutter.html[Prohelp gutter @ OpenShellOrg]
 * link:https://github.com/openshellorg/prohelp[Prohelp] — context-scoped help when token focused

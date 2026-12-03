@@ -64,10 +64,10 @@ Parallelism nests inside steps.
 See xref:processing-maps.adoc[Processing maps] and the
 link:https://hci-nerdz.github.io/blog/sequence-as-top-level-organization/[Sequence as top-level organization].
 
-== Instruction flows
+== Kept decisions
 
 When a doc is really a decision tree (install guides, multi-platform setup), present one choice at a time and insert the chosen subflow as a continuation — navigate by content itself.
-See xref:instruction-flows.adoc[Instruction flows] and the
+See xref:instruction-flows.adoc[Kept decisions] and the
 link:https://hci-nerdz.github.io/blog/navigating-by-content/[Navigating by content].
 
 == Pass-through extensions
@@ -91,7 +91,7 @@ See xref:prototype-strategy.adoc[Prototype strategy] and xref:fundamental-contex
 
 * xref:principles.adoc[Principles]
 * xref:scoped-ux-architecture.adoc[Scoped UX architecture]
-* xref:instruction-flows.adoc[Instruction flows]
+* xref:instruction-flows.adoc[Kept decisions]
 * xref:pass-through-extensions.adoc[Pass-through extensions]
 * xref:processing-maps.adoc[Processing maps]
 * xref:prototype-strategy.adoc[Prototype strategy]

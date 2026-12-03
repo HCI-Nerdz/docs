@@ -1,0 +1,4 @@
+= 2026-12-02 — Kept decisions
+
+* The topic page, the nav label, and the demo link use the title Kept decisions.
+* The page says the AsciiDoc block is still named `instructionflow`.

@@ -1,5 +1,12 @@
 = Changelog
 
+== 2026-12-02
+
+=== Kept decisions
+
+* The topic formerly titled Instruction flows is titled Kept decisions. The AsciiDoc block name remains `instructionflow`, and the demo URL remains `/demos/instruction-flow/`.
+* Detail: link:changelog-details/2026-12-02%20-%20kept-decisions.adoc[Kept decisions].
+
 == 2026-11-29
 
 === Footer nav links skip the resting underline

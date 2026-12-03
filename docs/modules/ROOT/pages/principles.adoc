@@ -35,7 +35,7 @@
 | Context-bound settings
 | Settings follow activity state as a dependent surface — show only applicable controls beside the here-and-now; keep the global catalog as escape hatch
 
-| Instruction flows for decision-tree docs
+| Kept decisions for decision-tree docs
 | Menu-style paths: one choice at a time, continuations under decisions, shareable URL state
 
 | Pass-through extensions for meta-suffixes

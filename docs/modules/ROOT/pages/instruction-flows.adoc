@@ -1,7 +1,9 @@
-= Instruction flows
-:description: Menu-style interactive docs for multi-platform install and setup guides.
+= Kept decisions
+:description: The next question stays on the page under the one you just answered.
 
-An *instruction flow* turns a choose-your-own-adventure install guide into a menu-driven path: one decision at a time, then only the steps that follow.
+*Kept decisions* is the name for what started as an instruction flow: a choose-your-own-adventure install guide where the next question is added under the one you just answered, and an earlier answer stays editable.
+
+The AsciiDoc block and the Antora extension keep the id `instructionflow`. The demo URL stays `/demos/instruction-flow/`.
 
 In plain language: *navigate by the content itself*.
 
@@ -15,7 +17,7 @@ Present orthogonal choices as buttons, insert the chosen subflow as a continuati
 Linear install pages either explode into every platform variant or hide important paths behind “oh by the way” links.
 Both force readers to hold the real tree in working memory — the same cognitive tax progressive disclosure refuses elsewhere.
 
-Instruction flows merge navigation and content for the wizard-shaped part of a page.
+Kept decisions merge navigation and content for the wizard-shaped part of a page.
 The rest of the article can stay ordinary prose.
 
 == Anatomy
@@ -117,7 +119,7 @@ See the package roadmap in link:https://github.com/antora-supplemental/asciidoc-
 == Prototype
 
 * Blog essay: link:https://hci-nerdz.github.io/blog/navigating-by-content/[Navigating by content]
-* Site demo (continuation-insert UX): link:https://hci-nerdz.github.io/demos/instruction-flow/[Instruction flow demo]
+* Site demo: link:https://hci-nerdz.github.io/demos/instruction-flow/[Kept decisions]
 * Extension: link:https://github.com/antora-supplemental/asciidoc-interactive[antora-supplemental/asciidoc-interactive]
 
 == Literature

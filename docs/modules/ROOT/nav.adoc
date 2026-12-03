@@ -8,7 +8,7 @@
 * Scoped UX & architecture
 ** xref:scoped-ux-architecture.adoc[Scoped UX architecture]
 * Interaction patterns
-** xref:instruction-flows.adoc[Instruction flows]
+** xref:instruction-flows.adoc[Kept decisions]
 ** xref:pass-through-extensions.adoc[Pass-through extensions]
 ** xref:open-with-interrupt.adoc[Open-with interrupt]
 ** xref:visitor-first-repo-homepage.adoc[Visitor-first repo homepage]
