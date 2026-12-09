@@ -1,0 +1,65 @@
+= Content-slot loading placeholders
+:description: Render CDN-cacheable static structure immediately and fill only dynamic database or microservice slots with monochromatic light-sheen shapes matching real data geometry.
+:page-audience: People designing and engineering web UIs
+:page-usage-context: Reference pattern on the HCI Nerdz docs hub
+
+Slow loads in microservice or database-backed applications should never erase the static structure of the page.
+Headings, tabs, filter chips, card kickers, metric labels, toolbars, and table headers (`<thead>`) are CDN-cacheable shell chrome: render them immediately as real UI, and place monochromatic, surface-relative placeholder shapes strictly inside the dynamic data slots waiting on network responses.
+
+image::loading-placeholders/static-chrome-vs-content-slots.svg[alt="Whole-page skeleton anti-pattern versus static-chrome content-slot loading placeholders",role=themed-svg,width=760]
+
+== Why static structure stays real
+
+Replacing a whole view with a wireframe card, a spinner, or a single generic loading bar throws away everything the client already knows about the route:
+
+* Visitors lose spatial orientation (`<h1>`, tabs, and filters flash away and snap back).
+* Users cannot inspect or interact with static affordances (switching tabs or reading labels) while downstream data streams in.
+* Root `<Suspense>` boundaries wrapped around an entire router outlet mask fast HTML chrome behind a generic placeholder screen.
+
+Keeping static chrome real isolates latency to the exact table body (`<tbody>`), card list, or metric readout that depends on a slow query.
+
+== Abstract geometry and monochromatic surface coloring
+
+Instead of generic `"Loading…"` strings or full-width bars, each dynamic slot renders an abstract proxy of the element that will arrive:
+
+[cols="1,2"]
+|===
+|Incoming data |Placeholder geometry
+
+|Profile avatar or icon
+|Circle or rounded square sized directly to the real media slot (`28px`, `36px`, `52px`, `60px`, `100px`)
+
+|Names, headings, and multi-line bios
+|Rounded bars matching expected line count and natural ragged right widths
+
+|Status badges, tags, and action buttons
+|Rounded pills proportioned to the real chip row
+
+|Spreadsheet rows and Kanban cards
+|Placeholder `<tr>` cells inside the real `<table>` body, or card shells inside real column headers
+|===
+
+Color the shapes relative to their host surface so they adapt automatically across light and dark themes:
+
+[source,css]
+----
+:root {
+  --skel-base: color-mix(in srgb, var(--fg) 8%, var(--surface));
+  --skel-base-strong: color-mix(in srgb, var(--fg) 14%, var(--surface));
+  --skel-sheen: color-mix(in srgb, var(--bg) 52%, transparent);
+}
+----
+
+== Light-sheen motion contract
+
+Animate an angled gradient overlay (`::after` at `100deg`) moving horizontally via `transform: translateX(-100%)` to `translateX(100%)` on its own composited layer (`isolation: isolate`, `will-change: transform`).
+Pause motion automatically under `@media (prefers-reduced-motion: reduce)` and expose a freeze toggle on preview pages so designers can inspect static contrast.
+
+== Live demos
+
+Interactive previews implementing this pattern across Feed, Timeline, Overview, My Careers, User Page, Company Reputation, Jobs, Search, Notifications, and Job Applications:
+
+* link:https://jobtangent.com/demo/skeletons[JobTangent Skeleton Previews Index]
+* link:https://jobtangent.com/demo/skeletons/overview[Overview placeholder variant]
+* link:https://jobtangent.com/demo/skeletons/careers[My Careers placeholder variant]
+* link:https://jobtangent.com/demo/skeletons/applications[Job Applications spreadsheet placeholder variant]
