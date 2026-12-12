@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-12
+
+=== Rolling Facto v0.4 and Valentus v4
+
+* Switched from exact pins Facto `v0.4.0` and Valentus `v4.3.1` to the rolling line tags Facto `v0.4` (currently 0.4.3) and Valentus `v4` (currently 4.3.10), and refreshed the lockfile. The site stays on the Facto 0.4 line.
+
 == 2026-11-29
 
 === Four-tier compliance taxonomy in view conformance and UX defaults
