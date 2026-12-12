@@ -1,4 +1,4 @@
-const THEMED_SVG_RUNTIME = 'https://cdn.jsdelivr.net/npm/@dev-centr/themed-svg@0.2.2/browser/themed-svg-element.js';
+const THEMED_SVG_RUNTIME = new URL('./themed-svg-element.js', import.meta.url).href;
 
 async function upgradeThemedDiagrams() {
   document.querySelectorAll('img.themed-svg, .themed-svg img').forEach((image) => {
