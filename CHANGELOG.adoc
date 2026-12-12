@@ -2,6 +2,10 @@
 
 == 2026-12-12
 
+=== Facto v0.5 line
+
+* Moved the hub from the rolling Facto `v0.4` line (0.4.3) to the rolling Facto `v0.5` line (currently 0.5.14) and refreshed the lockfile. The Valentus `v4` bundle stays rolling (currently 4.3.10). The hub's footer override now includes the light/dark toggle slot.
+
 === Rolling Facto v0.4 and Valentus v4
 
 * Switched from exact pins Facto `v0.4.0` and Valentus `v4.3.1` to the rolling line tags Facto `v0.4` (currently 0.4.3) and Valentus `v4` (currently 4.3.10), and refreshed the lockfile. The site stays on the Facto 0.4 line.
