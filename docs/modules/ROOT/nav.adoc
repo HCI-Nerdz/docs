@@ -1,4 +1,7 @@
 * xref:index.adoc[Home]
+* xref:changelog.adoc[Changelog]
+** xref:changelog/org.adoc[Org-wide Changelog]
+** xref:changelog/site.adoc[Docs Site Changelog]
 * Foundation
 ** xref:philosophy.adoc[Philosophy]
 ** xref:principles.adoc[Principles]
@@ -27,6 +30,7 @@
 ** xref:spatial-web-windows.adoc[Spatial web windows]
 ** xref:agent-canvas.adoc[Agent Canvas]
 ** xref:ux-defaults.adoc[UX defaults]
+** xref:loading-placeholders.adoc[Content-slot loading placeholders]
 ** xref:view-conformance.adoc[View conformance]
 * AI & writing
 ** xref:grounded-tokens.adoc[Detecting AI lies]

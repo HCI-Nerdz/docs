@@ -1,0 +1,14 @@
+= Combined Changelog
+:navtitle: Changelog
+:changelog-scope: hub
+:description: Auto-aggregated changelog hub across HCI Nerdz Org-wide updates, Docs Site infrastructure, and Satellite Repositories.
+:keywords: changelog, combined changelog, org-wide changelog, docs site changelog, release notes, shipping notes
+
+HCI Nerdz separates changes into four clear scopes and combines them below at build time (also emitted as `/changelog-feed.json`):
+
+* **xref:changelog/org.adoc[Org-wide Changelog]** — org-wide design patterns, interaction concepts, writing principles, and cross-project milestones.
+* **xref:changelog/site.adoc[Docs Site Changelog]** — changes to `hci-nerdz.github.io/docs`, Facto stack extensions, Valentus UI bundle, and themed diagram pipelines.
+* **Project Components** — per-project `changelog.adoc` pages authored inside Antora-wired repositories (when added).
+* **Satellite Repositories** — standalone HCI Nerdz repositories without their own Antora component, cross-linked in `docs/satellites.yml`.
+
+// changelog-aggregator:insert

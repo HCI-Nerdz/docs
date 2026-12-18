@@ -89,7 +89,13 @@ Title rules for this hub and linked site prose: link:STYLE.adoc[STYLE.adoc]. Age
 
 == Changelog
 
-See link:CHANGELOG.adoc[CHANGELOG.adoc].
+Canonical changelog history lives in Antora docs:
+
+* Combined Changelog (auto-aggregated): https://hci-nerdz.github.io/docs/hci-nerdz/changelog/ (link:docs/modules/ROOT/pages/changelog.adoc[`docs/modules/ROOT/pages/changelog.adoc`])
+* Org-wide Changelog: https://hci-nerdz.github.io/docs/hci-nerdz/changelog/org/ (link:docs/modules/ROOT/pages/changelog/org.adoc[`docs/modules/ROOT/pages/changelog/org.adoc`])
+* Docs Site Changelog: https://hci-nerdz.github.io/docs/hci-nerdz/changelog/site/ (link:docs/modules/ROOT/pages/changelog/site.adoc[`docs/modules/ROOT/pages/changelog/site.adoc`])
+
+See link:CHANGELOG.adoc[CHANGELOG.adoc] for the root pointer.
 
 == Contact
 

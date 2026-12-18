@@ -10,7 +10,7 @@
     "format:check": "dprint check"
   },
   "devDependencies": {
-    "@antora-supplemental/facto-stack": "github:antora-supplemental/facto-stack#v0",
+    "@antora-supplemental/facto-stack": "github:antora-supplemental/facto-stack#v0.5",
     "@antora-supplemental/instruction-flow": "github:antora-supplemental/asciidoc-interactive",
     "@devcentr/mermaid-svg-css-vars": "0.1.3",
     "@devcentr/themed-svg": "0.2.3",

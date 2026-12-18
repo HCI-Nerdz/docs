@@ -1,0 +1,170 @@
+= Docs Site Changelog
+:navtitle: Docs Site
+:changelog-scope: site
+:toclevels: 3
+:description: Changes to the HCI Nerdz documentation hub — Antora build, Facto stack extensions, Valentus UI bundle, and themed diagram pipelines.
+:keywords: changelog, docs site changelog, facto-stack, valentus, antora
+
+Changes to the HCI Nerdz documentation hub infrastructure (`HCI-Nerdz/docs`, Facto stack, Valentus theme, and diagram tooling). For org-wide milestones see xref:changelog/org.adoc[Org-wide Changelog]; for the auto-aggregated combined view see xref:../changelog.adoc[Combined Changelog].
+
+== 2026-12-18
+
+=== Four-scope changelog hub and changelog-aggregator
+
+* Configured `@antora-supplemental/changelog-aggregator` via `@antora-supplemental/facto-stack` (`v0.5.18`) with `hostComponent: hci-nerdz`, splitting org and site history and emitting `/changelog-feed.json`.
+== 2026-12-12
+
+=== Facto v0.5 line
+
+* Moved the hub from the rolling Facto `v0.4` line (0.4.3) to the rolling Facto `v0.5` line (currently 0.5.14) and refreshed the lockfile. The Valentus `v4` bundle stays rolling (currently 4.3.10). The hub's footer override now includes the light/dark toggle slot.
+
+=== Rolling Facto v0.4 and Valentus v4
+
+* Switched from exact pins Facto `v0.4.0` and Valentus `v4.3.1` to the rolling line tags Facto `v0.4` (currently 0.4.3) and Valentus `v4` (currently 4.3.10), and refreshed the lockfile. The site stays on the Facto 0.4 line.
+
+== 2026-11-15
+
+=== README contents list
+
+* The README contents list now sits under the header inside the expander.
+* Detail: xref:changelog-details/2026-11-15 - readme-contents-list.adoc[README contents list].
+
+== 2026-11-12 -- Schema.org on docs pages
+
+* Each docs page states HCI Nerdz, the docs site, the article, and the breadcrumb trail as Schema.org JSON-LD in the raw HTML.
+
+== 2026-11-10 -- Valentus names in the brand layer
+
+* The paint-hold, read width, font size, and math tags use the `valentus` names the v4 bundle reads. A saved `adt` width or size still applies.
+* `--valentus-chrome` stays. `--soft-nav-context` uses the same paper-deep color. The contrast overrides from the Valentus 4 palette stay.
+
+== 2026-10-23 -- Extension updates and default contrast check
+
+* Bumps facto-stack v0.2 (0.2.64) -> v0.4.0, Valentus UI bundle v2 -> v4.3.1, Antora 3.2.0 -> ^3.2.1 and mermaid-cli 11.12.0 -> 12.0.0.
+* The Facto chassis contrast check is now on by default (built into facto-stack v0.4.0), and the build passes it.
+* Hub brand CSS is mapped onto Valentus 4 `--valentus-*` variables, so the light theme now shows the HCI paper palette. Muted text, link and focus colors are adjusted to meet WCAG AA.
+* xref:changelog-details/2026-10-23 - extension-update.adoc[Details]
+
+== 2026-10-22 -- facto-stack rolling minor pin
+
+* Float `@antora-supplemental/facto-stack` on **`#v0.2`** (resolves **v0.2.64** today).
+
+== 2026-10-20 -- Search dock layout
+
+* Pin `@antora-supplemental/facto-stack` **v0.2.40** (search bar stays on screen above the footer).
+
+== 2026-10-20 -- pnpm antora follows the lockfile
+
+* `pnpm antora` installs when the lockfile is newer than node_modules (git tag bumps). It does not move the facto-stack pin by itself; pull the repo first.
+
+== 2026-10-20 -- Desktop disk-search dialog
+
+* Pin `@antora-supplemental/facto-stack` **v0.2.39** (Windows disk search uses a dialog instead of the Y/n banner).
+
+== 2026-10-19 -- Local content banner wrap
+
+* Pin `@antora-supplemental/facto-stack` **v0.2.38** (disk-search banner wraps inside the frame).
+
+== 2026-10-19 -- Local content banner
+
+* Pin `@antora-supplemental/facto-stack` **v0.2.37** (disk-search banner prints once, as ASCII, on Windows).
+
+== 2026-10-19 -- Opaque search chrome
+
+* Pin `@antora-supplemental/facto-stack` **v0.2.36**.
+
+== 2026-10-19 -- Facto compose pack + local content
+
+* `@antora-supplemental/facto-stack` **v0.2.34** (lean hub `omit` list). Removed `antora-playbook-local.yml`; `pnpm build` uses `antora-playbook.yml`. Hub `.antora-source-id`.
+
+== 2026-09-26 -- Eye mark header logo and favicon
+
+* Replace outdated connectome-ring header/module logos with the marketing-site eye mark.
+* Add SVG/ICO/PNG favicons (and apple-touch) from `HCI-Nerdz.github.io/public/`.
+* xref:changelog-details/2026-09-26 - eye-mark-header-logo.adoc[Details]
+
+== 2026-09-15 -- page-edit 0.2.4 component-home Source
+
+* Pin `@antora-supplemental/page-edit` to `v0.2.4` so Antora component start pages get the Source | View | Edit row (empty lead shells no longer false-positive on page-context CSS).
+
+== 2026-09-14 -- page-edit 0.2.3 DOCTYPE fix
+
+* Pin `@antora-supplemental/page-edit` to `v0.2.3` (was rolling `#main`) so View | Edit is not prepended before the HTML DOCTYPE.
+
+== 2026-09-10 -- Dark-mode Mermaid diagram box fills
+
+* Bumped `@dev-centr/themed-svg` to **0.2.3** and regenerated diagrams so Mermaid inline `fill`/`stroke` `!important` paints become theme CSS variables under dark mode.
+
+== 2026-09-10 -- Publish robots.txt with sitemap
+
+* Antora `site.robots` now emits `/robots.txt` with an absolute `Sitemap:` line for the production host.
+
+== 2026-09-10 -- Host CSS provenance tokens and Mermaid dark theme
+
+* Host CSS now maps `hci-provenance` light and dark tokens so the provenance legend follows Valentus theme switches.
+* Diagram generation and the CDN runtime pin `@dev-centr/themed-svg` 0.2.3 so Mermaid host SVGs rewrite inline `fill`/`stroke` `!important` to CSS variables.
+* xref:changelog-details/2026-09-10 - host-css-provenance-and-mermaid-dark.adoc[Details]
+
+== 2026-09-08 -- Complete provenance artifact family
+
+* The hand-authored provenance legend now generates deterministic adaptive and host SVGs through stable manifest bindings.
+* xref:changelog-details/2026-09-08 - complete-provenance-artifact-family.adoc[Details]
+
+== 2026-09-08 -- Adaptive semantic diagrams
+
+* Seven canonical Antora diagrams now carry explicit manifests, adaptive fallback SVGs, and host-themed SVGs.
+* Four fixed originals remain alongside three consolidated Mermaid sources extracted from the publications.
+* Pinned generation and freshness checks enforce adapter 0.1.2 and runtime 0.1.1 output.
+* xref:changelog-details/2026-09-08 - adaptive-semantic-diagrams.adoc[Details]
+
+== 2026-09-01 -- Light-mode link contrast on tan paper
+
+* `hci-brand.css`: light-mode honesty teal `#0f7a73` (matches hci-nerdz.github.io); was `#3d9b8f` dark-theme teal on tan (~2.6:1). Teal-tinted `--hci-accent-soft` for nav/kicker fills.
+
+== 2026-09-01 -- Drop valentus descender slipstream
+
+* Remove interim `hci-brand.css` overrides; rolling `v2/ui-bundle.zip` now ships valentus link:https://github.com/antora-supplemental/valentus-theme/releases/tag/v2.0.17[2.0.17+antora.3].
+
+== 2026-09-01 -- Page title descender clip
+
+* Fix lowercase descenders (g, p, y) clipped on page titles and breadcrumb mast text -- slipstream override in `hci-brand.css` until valentus 2.0.17+ ships in the rolling `v2/ui-bundle.zip`.
+
+== 2026-09-01 -- Partner footer left alignment
+
+* Partner organizations list: drop flex centering and max-width cap so header and entries align left with the rest of the footer (DevCentr pattern).
+
+== 2026-09-01 -- Nav grouping + build stack refresh
+
+* Sidebar nav grouped into Foundation, Scoped UX & architecture, Interaction patterns, AI & writing, Rendering & media, and Strategy (nested `**` entries; Valentus v2).
+* Build stack aligned with DevCentr: `antora` meta package, explicit `@antora-supplemental/build-stack` dependency, `@antora/lunr-extension` caret range; HCI-specific extensions unchanged (`unversioned-component-urls`, `instruction-flow`).
+
+== 2026-08-30 -- Inline partner footer flex
+
+* Docs partner footer: wrapping flex row -- bold name, description, · between items.
+
+== 2026-08-30 -- Compact partner footer columns
+
+* Docs partner footer: multi-column grid with name · title on one line.
+
+== 2026-08-30 -- Partner footer titles
+
+* Docs footer: one link per org with a short title; adds Desktop Tooling and remaining sibling orgs.
+
+== 2026-08-30 -- Partner footer single entry points
+
+* Partner footer: one homepage link per org; drop Docs / GitHub stacks beside HCI Nerdz, OpenShellOrg, and DevCentr.
+
+== 2026-08-25  Internet Reliability umbrella pointer
+
+* *Labels versus wires* and literature catalog point at DevCentr **Internet Reliability** as systems umbrella; symptom essays/demo and this diagnosis/treatment face stay on HCI (Cool URI / slug absorb unchanged).
+* Ecosystem + division of labor note the DevCentr altitude / antora-facto compose pack.
+
+* xref:changelog-details/2026-08-25 - internet-reliability-umbrella.adoc[Details]
+
+== 2026-08-11  Math formula plumbing
+
+* Enable stem: latexmath and KaTeX (site-math.js) on every docs page, even when unused
+
+== 2026-08-01  Docs bootstrap
+
+* xref:changelog-details/2026-08-01 - docs bootstrap.adoc[Details]

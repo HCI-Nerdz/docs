@@ -1,0 +1,88 @@
+satellites:
+  - repo: HCI-Nerdz/HCI-Nerdz.github.io
+    title: HCI Nerdz Website
+    url: https://github.com/HCI-Nerdz/HCI-Nerdz.github.io
+    changelogUrl: https://github.com/HCI-Nerdz/HCI-Nerdz.github.io/blob/main/CHANGELOG.adoc
+    section: Organization Website
+    latestDate: "2026-12-17"
+    summary: First release tag.
+  - repo: HCI-Nerdz/agent-rules
+    title: HCI Nerdz Agent Rules
+    url: https://github.com/HCI-Nerdz/agent-rules
+    changelogUrl: https://github.com/HCI-Nerdz/agent-rules/blob/main/CHANGELOG.adoc
+    section: Agent Rules
+    latestDate: "2026-12-04"
+    summary: Demo top inset and demo zone inset overlay alignment.
+  - repo: HCI-Nerdz/context-edge
+    title: Context Edge
+    url: https://github.com/HCI-Nerdz/context-edge
+    changelogUrl: https://github.com/HCI-Nerdz/context-edge/blob/main/CHANGELOG.adoc
+    docsRef: hci-nerdz:ROOT:context-edge.adoc
+    section: Context Edge
+    latestDate: "2026-12-04"
+    summary: Demo zone chrome.
+  - repo: HCI-Nerdz/piles
+    title: Piles
+    url: https://github.com/HCI-Nerdz/piles
+    changelogUrl: https://github.com/HCI-Nerdz/piles/blob/main/CHANGELOG.adoc
+    docsRef: hci-nerdz:ROOT:piles.adoc
+    section: Piles
+    latestDate: "2026-12-04"
+    summary: Top inset includes the label.
+  - repo: HCI-Nerdz/audio-lexicon
+    title: Audio Lexicon
+    url: https://github.com/HCI-Nerdz/audio-lexicon
+    changelogUrl: https://github.com/HCI-Nerdz/audio-lexicon/blob/main/CHANGELOG.adoc
+    section: Web Audio Demos
+    latestDate: "2026-12-03"
+    summary: Concept visualizations and interactive demos for all 75 terms.
+  - repo: HCI-Nerdz/.github
+    title: HCI Nerdz Org Profile
+    url: https://github.com/HCI-Nerdz/.github
+    changelogUrl: https://github.com/HCI-Nerdz/.github/blob/main/CHANGELOG.adoc
+    section: Org Config
+    latestDate: "2026-11-20"
+    summary: Docs template pointer.
+  - repo: HCI-Nerdz/conversation-canvas
+    title: Conversation Canvas
+    url: https://github.com/HCI-Nerdz/conversation-canvas
+    changelogUrl: https://github.com/HCI-Nerdz/conversation-canvas/blob/main/CHANGELOG.adoc
+    docsRef: hci-nerdz:ROOT:agent-canvas.adoc
+    section: Agent Canvas
+    latestDate: "2026-11-15"
+    summary: README contents list moved under the header inside the expander.
+  - repo: HCI-Nerdz/pass-through-extensions
+    title: Pass-through Extensions
+    url: https://github.com/HCI-Nerdz/pass-through-extensions
+    changelogUrl: https://github.com/HCI-Nerdz/pass-through-extensions/blob/main/CHANGELOG.adoc
+    docsRef: hci-nerdz:ROOT:pass-through-extensions.adoc
+    section: Pass-through Extensions
+    latestDate: "2026-11-15"
+    summary: README contents list.
+  - repo: HCI-Nerdz/pipeline-composer
+    title: Pipeline Composer
+    url: https://github.com/HCI-Nerdz/pipeline-composer
+    changelogUrl: https://github.com/HCI-Nerdz/pipeline-composer/blob/main/CHANGELOG.adoc
+    section: Pipeline Composer
+    latestDate: "2026-11-15"
+    summary: README contents list.
+  - repo: HCI-Nerdz/shell-context-demo
+    title: Shell Context Demo
+    url: https://github.com/HCI-Nerdz/shell-context-demo
+    changelogUrl: https://github.com/HCI-Nerdz/shell-context-demo/blob/main/CHANGELOG.adoc
+    docsRef: hci-nerdz:ROOT:shell-context-chrome.adoc
+    section: Shell Context Chrome
+    latestDate: "2026-09-10"
+    summary: Crawlability and no-JS fallback.
+  - repo: HCI-Nerdz/virtual-pages
+    title: Virtual Pages
+    url: https://github.com/HCI-Nerdz/virtual-pages
+    changelogUrl: https://github.com/HCI-Nerdz/virtual-pages/blob/main/CHANGELOG.adoc
+    section: Virtual Pages
+    latestDate: "2026-09-10"
+    summary: Crawlability and no-JS fallback.
+  - repo: HCI-Nerdz/theme-engine
+    title: Theme Engine
+    url: https://github.com/HCI-Nerdz/theme-engine
+    changelogUrl: https://github.com/HCI-Nerdz/theme-engine/blob/main/CHANGELOG.adoc
+    section: UI Theming
