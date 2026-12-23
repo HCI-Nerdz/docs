@@ -14,9 +14,9 @@ In plain language: selection dimming is the everyday language of "this one"; a p
 
 == Context
 
-OpenShellOrg / DevCentr: a **project-grouped terminal manager** (vertical tab groups by spawn-project) sits beside DevCentr's **project grid**. Focusing a session should answer: *which project cell does this terminal belong to?*
+FreeCLI / DevCentr: a **project-grouped terminal manager** (vertical tab groups by spawn-project) sits beside DevCentr's **project grid**. Focusing a session should answer: *which project cell does this terminal belong to?*
 
-Product spec: link:https://github.com/openshellorg/shell-architecture/blob/main/docs/modules/ROOT/pages/devcentr-terminal-manager.adoc[devcentr-terminal-manager @ shell-architecture].
+Product spec: link:https://github.com/FreeCLI/shell-architecture/blob/main/docs/modules/ROOT/pages/devcentr-terminal-manager.adoc[devcentr-terminal-manager @ shell-architecture].
 
 == Two options
 

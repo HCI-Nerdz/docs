@@ -10,7 +10,7 @@ HCI Nerdz is one altitude in a sibling stack.
 | link:https://github.com/HCI-Nerdz[HCI-Nerdz]
 | Surfaces, themes, dialogs, desktop metaphors, IDE UX, attention-respecting product design
 
-| link:https://github.com/openshellorg[openshellorg]
+| link:https://github.com/FreeCLI[FreeCLI]
 | Shells, CLIs, SOS, structured pipelines, progressive help, entrypoint clarity
 
 | link:https://github.com/dev-centr[dev-centr]

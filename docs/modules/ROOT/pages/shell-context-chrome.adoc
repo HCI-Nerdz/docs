@@ -1,7 +1,7 @@
 = Shell context chrome
 :description: Interactive prompt tokens for persistent shell context — boxed segments, left-arrow focus, theme packs, and desktop-grade dropdowns in the terminal.
 
-*Shell context chrome* is the interaction layer for link:https://opensh.org/docs/shell-architecture/persistent-shell-context.html[persistent shell context @ OpenShellOrg]: the prompt is not only `user@host:path ›` but a row of *editable context tokens* the shell owns and CLIs negotiate with.
+*Shell context chrome* is the interaction layer for link:https://freecli.org/docs/shell-architecture/persistent-shell-context.html[persistent shell context @ FreeCLI]: the prompt is not only `user@host:path ›` but a row of *editable context tokens* the shell owns and CLIs negotiate with.
 
 In plain language: stop hiding "which Google am I?" inside `gcloud`'s parallel config stack — show it in the prompt, let Left-arrow reach it, pick from a dropdown like desktop UI.
 
@@ -31,7 +31,7 @@ When a CLI lacks required context, it exits with a structured request; the shell
 Both modes are **first-class experimental** surfaces. Prefer **2-line** as the Open Shell default; keep **1-line** for muscle memory and spatial compare.
 The **line-mode switcher** lives in the TUI **top context bar** (always-on chrome) — not a settings page.
 
-See OpenShellOrg xref via link:https://opensh.org/docs/shell-architecture/prompt-spatial-layout.html[prompt spatial layout].
+See FreeCLI xref via link:https://freecli.org/docs/shell-architecture/prompt-spatial-layout.html[prompt spatial layout].
 
 === 2-line (preferred)
 
@@ -78,7 +78,7 @@ Do not resurrect permanent 3-row path-isolated layouts as defaults — wrap the 
 == Top-bar placement (mode-engaged)
 
 Prefer **native host chrome**; **overlay fallback** when negotiation fails.
-See shell-layer-chrome and OpenShellOrg host-chrome-negotiation.
+See shell-layer-chrome and FreeCLI host-chrome-negotiation.
 
 == Top-bar controls
 
@@ -122,7 +122,7 @@ Selected token uses elevated contrast border; unfocused tokens stay readable but
 
 == Widget affordances
 
-Reuse the interaction vocabulary from desktop patterns (implement via openshellorg interaction mods and/or dlang-supplemental where terminal protocol allows):
+Reuse the interaction vocabulary from desktop patterns (implement via FreeCLI interaction mods and/or dlang-supplemental where terminal protocol allows):
 
 [cols="1,2"]
 |===
@@ -135,13 +135,13 @@ Reuse the interaction vocabulary from desktop patterns (implement via openshello
 | Inline text; autocomplete from CLI-provided `suggest` list
 
 | `path`
-| File-path completion; optional GUI folder picker via link:https://github.com/openshellorg/terminal-gui-prompts[terminal-gui-prompts] when host has desktop
+| File-path completion; optional GUI folder picker via link:https://github.com/FreeCLI/terminal-gui-prompts[terminal-gui-prompts] when host has desktop
 
 | `secret`
 | Masked display; never log raw value in structured emit
 |===
 
-When inline terminal widgets are insufficient, the link:https://opensh.org/docs/shell-architecture/shell-host-and-env-refresh.html[shell-host] (Windows Terminal fork) can promote the focused token to a native dropdown — same promotion rules as terminal-gui-prompts.
+When inline terminal widgets are insufficient, the link:https://freecli.org/docs/shell-architecture/shell-host-and-env-refresh.html[shell-host] (Windows Terminal fork) can promote the focused token to a native dropdown — same promotion rules as terminal-gui-prompts.
 
 == Color theming
 
@@ -178,7 +178,7 @@ Follow xref:prototype-strategy.adoc[Prototype strategy]:
 | DOM demo first; ANSI box drawer for Nu fork; optional canvas for dense token rows
 
 | *Thin wrappers*
-| Astro island for web demo; Nu plugin glue in OpenShellOrg fork
+| Astro island for web demo; Nu plugin glue in FreeCLI fork
 |===
 
 == Mockup / demo
@@ -200,7 +200,7 @@ Demo scenarios:
 | Session-scoped CLI identity | Activity-scoped admin controls |
 | Prompt tokens | Side inspector pane |
 | CLIs declare `requiresContext` | Settings declare `appliesWhen` |
-| OpenShellOrg protocol + Nu fork | HCI Nerdz web/GUI prototypes |
+| FreeCLI protocol + Nu fork | HCI Nerdz web/GUI prototypes |
 |===
 
 Same pattern: **dependent context visible beside the work** — not buried in a storage room across town.
@@ -218,11 +218,11 @@ Same pattern: **dependent context visible beside the work** — not buried in a 
 
 == Related
 
-* link:https://opensh.org/docs/shell-architecture/prompt-spatial-layout.html[Prompt spatial layout @ OpenShellOrg]
+* link:https://freecli.org/docs/shell-architecture/prompt-spatial-layout.html[Prompt spatial layout @ FreeCLI]
 
-* link:https://opensh.org/docs/shell-architecture/persistent-shell-context.html[Persistent shell context @ OpenShellOrg]
+* link:https://freecli.org/docs/shell-architecture/persistent-shell-context.html[Persistent shell context @ FreeCLI]
 * xref:context-bound-settings.adoc[Context-bound settings]
 * xref:instruction-flows.adoc[Decision Flow] — inline decision controls
 * xref:division-of-labor.adoc[Division of labor]
-* link:https://opensh.org/docs/shell-architecture/prohelp-gutter.html[Prohelp gutter @ OpenShellOrg]
-* link:https://github.com/openshellorg/prohelp[Prohelp] — context-scoped help when token focused
+* link:https://freecli.org/docs/shell-architecture/prohelp-gutter.html[Prohelp gutter @ FreeCLI]
+* link:https://github.com/FreeCLI/prohelp[Prohelp] — context-scoped help when token focused

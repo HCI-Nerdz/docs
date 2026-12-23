@@ -29,7 +29,7 @@ At the abstract level this is **general region management** for any context:
 * Any multi-surface "desk" inside one product
 
 Do **not** couple the HCI concept exclusively to PTY.
-OpenShellOrg applies it to terminals; other products may apply the same pattern to browsers or tools.
+FreeCLI applies it to terminals; other products may apply the same pattern to browsers or tools.
 
 == Vocabulary
 
@@ -106,7 +106,7 @@ image::contained-tiling/nested-zones-demo.png[Contained tiling demo with faded e
 
 == Product homes
 
-* Open Terminal / DevCentr manager application: link:https://github.com/openshellorg/shell-architecture/blob/main/docs/modules/ROOT/pages/nested-tiling-zones.adoc[nested-tiling-zones @ shell-architecture]
+* Open Terminal / DevCentr manager application: link:https://github.com/FreeCLI/shell-architecture/blob/main/docs/modules/ROOT/pages/nested-tiling-zones.adoc[nested-tiling-zones @ shell-architecture]
 * DevCentr consumes for project-spawned zones; does not own the pattern essay.
 
 == Non-goals

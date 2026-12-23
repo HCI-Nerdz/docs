@@ -11,9 +11,9 @@ Diagnostic text is a **communication surface**. When compilers write for their o
 
 That is the same failure mode as handing a driver raw ECU hex when they asked why the radiator failed.
 
-OpenShellOrg owns the **tool-run bus** and shell hosts that keep diagnostics off the scrollback. HCI Nerdz owns the *wording and attention* face: programmer POV, channel switchers, and demos of how humans scan runs.
+FreeCLI owns the **tool-run bus** and shell hosts that keep diagnostics off the scrollback. HCI Nerdz owns the *wording and attention* face: programmer POV, channel switchers, and demos of how humans scan runs.
 
-Canon: link:https://opensh.org/docs/shell-architecture/tool-run-diagnostics.html[Tool runs and diagnostics @ OpenShellOrg] · link:https://opensh.org/docs/shell-architecture/command-channels.html[Command channels].
+Canon: link:https://freecli.org/docs/shell-architecture/tool-run-diagnostics.html[Tool runs and diagnostics @ FreeCLI] · link:https://freecli.org/docs/shell-architecture/command-channels.html[Command channels].
 
 == Three stacked problems
 
@@ -38,7 +38,7 @@ HCI work here: patterns for gloss, severity without panic theater, and how a dia
 | Embed in agent timeline | Same widgets, different chrome — no second visual language |
 | Host flash / focus | How to summon the shell that owned the run without stealing focus from the wrong place |
 
-Desktop Tooling may help when the host *is* the OS desktop (tray, flash). Dev-Centr harnesses mount the embeddable library. OpenShellOrg defines the bus.
+Desktop Tooling may help when the host *is* the OS desktop (tray, flash). Dev-Centr harnesses mount the embeddable library. FreeCLI defines the bus.
 
 == Retro-interactivity vs tool runs
 
@@ -54,4 +54,4 @@ Same thesis (display ≠ transport), different mounts. Do not force compilers in
 * xref:shell-context-chrome.adoc[Shell context chrome]
 * xref:division-of-labor.adoc[Division of labor]
 * xref:actor-model-agentic-ui.adoc[Actor-model agentic UI]
-* OpenShellOrg: link:https://opensh.org/docs/shell-architecture/tool-run-diagnostics.html[tool-run diagnostics]
+* FreeCLI: link:https://freecli.org/docs/shell-architecture/tool-run-diagnostics.html[tool-run diagnostics]

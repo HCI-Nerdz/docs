@@ -1,11 +1,11 @@
 = Division of labor
-:description: What belongs in HCI Nerdz versus Desktop Tooling, openshellorg, and DevCentr.
+:description: What belongs in HCI Nerdz versus Desktop Tooling, FreeCLI, and DevCentr.
 
 == Rule of thumb
 
 [cols="1,1,1"]
 |===
-| HCI Nerdz | Desktop Tooling | OpenShellOrg
+| HCI Nerdz | Desktop Tooling | FreeCLI
 
 | How should humans *see and manipulate* systems?
 | How should the *OS desktop* behave?
@@ -30,7 +30,7 @@ It also hosts the systems-altitude framing for **Internet Reliability**, **Provi
 | Topic | Home
 
 | Terminal prompts that promote to native GUI dialogs while always echoing prompt text to stdout
-| OpenShellOrg (`terminal-gui-prompts`) — shell transport clarity
+| FreeCLI (`terminal-gui-prompts`) — shell transport clarity
 
 | Custom rich file open dialogs as an *interaction pattern*
 | HCI Nerdz (`electron-custom-dialog`)
@@ -39,19 +39,19 @@ It also hosts the systems-altitude framing for **Internet Reliability**, **Provi
 | Desktop Tooling
 
 | Progressive CLI help (Prohelp)
-| OpenShellOrg
+| FreeCLI
 
 | Persistent shell context — protocol, CLI libs, Nushell fork
-| OpenShellOrg (`shell-context`, `persistent-shell-context` spec)
+| FreeCLI (`shell-context`, `persistent-shell-context` spec)
 
 | Shell prompt context tokens — left-arrow focus, boxed segments, theme packs, web demo
 | HCI Nerdz (`shell-context-chrome`, `shell-context-demo`)
 
 | Programmer-POV diagnostics / channel switcher / tool-run attention patterns
-| HCI Nerdz (concept); OpenShellOrg owns the bus + hosts
+| HCI Nerdz (concept); FreeCLI owns the bus + hosts
 
 | Tool-run daemon, wrappers, `OPENSH_SESSION_ID`, compile as structured run
-| OpenShellOrg (`tool-run-diagnostics`, open-terminal / open-shell)
+| FreeCLI (`tool-run-diagnostics`, open-terminal / open-shell)
 
 | AsciiDoc preview theme fidelity in editors
 | HCI Nerdz for the presentation layer; Antora plumbing with antora-supplemental
@@ -63,7 +63,7 @@ It also hosts the systems-altitude framing for **Internet Reliability**, **Provi
 | Desktop Tooling
 
 | OS desktop flash / tray index when the tool-run host *is* the desktop
-| Desktop Tooling (helpers); OpenShellOrg keeps the protocol
+| Desktop Tooling (helpers); FreeCLI keeps the protocol
 
 | On-disk game conversion (symptom / hub UX / owned-media transformation face)
 | HCI Nerdz; DevCentr systems page + `equivalence-engine` / `binary-tailor` substrate
@@ -72,4 +72,4 @@ It also hosts the systems-altitude framing for **Internet Reliability**, **Provi
 == Related
 
 * OS utilities: link:https://desktop-tooling.github.io/[Desktop Tooling]
-* Shell and CLI standards: link:https://opensh.org/[OpenShellOrg]
+* Shell and CLI standards: link:https://freecli.org/[FreeCLI]
